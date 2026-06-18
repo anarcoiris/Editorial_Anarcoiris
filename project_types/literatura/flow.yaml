@@ -1,0 +1,12 @@
+phases:
+  - port
+  - context
+  - extract
+  - analyze_single
+  - analyze_cross
+  - triage
+  - compile
+
+prompts:
+  analyze_single: narrative_analysis.md
+  analyze_cross: cross_act_consistency.md

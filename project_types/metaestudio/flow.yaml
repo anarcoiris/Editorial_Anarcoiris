@@ -1,0 +1,11 @@
+phases:
+  - port
+  - context
+  - extract
+  - analyze_single
+  - analyze_cross
+  - triage
+
+prompts:
+  analyze_single: study_analysis.md
+  analyze_cross: synthesis_consistency.md

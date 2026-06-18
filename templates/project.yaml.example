@@ -1,0 +1,45 @@
+# Ejemplo — copiar a projects/<slug>/project.yaml y adaptar
+slug: mi-proyecto
+name: "Título del trabajo"
+type: paper  # literatura | paper | metaestudio
+version: "0.1"
+
+sources:
+  - path: borrador.tex
+    converter: article  # narrative | article | none
+    role: primary
+
+paths:
+  root: projects/mi-proyecto
+  content: projects/mi-proyecto/content
+  context: projects/mi-proyecto/context
+  canon: projects/mi-proyecto/canon.md
+  backlog: projects/mi-proyecto/backlog.md
+  reviews_openai: projects/mi-proyecto/reviews/openai
+  reviews_local: projects/mi-proyecto/reviews/local
+  propuestas: projects/mi-proyecto/propuestas
+
+prompts:
+  dir: project_types/paper/prompts
+
+pipeline:
+  phases:
+    - port
+    - context
+    - extract
+    - analyze_single
+    - analyze_cross
+    - triage
+    - compile
+
+providers:
+  primary: openai
+  fallback: ollama
+  inject_context: true
+
+compile:
+  enabled: true
+  engine: pdflatex
+  passes: 2
+  main: borrador.tex
+  output_dir: PDFs

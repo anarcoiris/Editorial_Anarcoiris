@@ -1,0 +1,52 @@
+#!/bin/sh
+# CLI Editorial Anarcoiris — ejecutar desde el directorio del proyecto del usuario
+set -e
+export EDITORIAL_HOME=/opt/editorial
+export EDITORIAL_WORKSPACE=/workspace
+export PYTHONPATH=/opt/editorial/scripts
+
+CMD="${1:-help}"
+shift || true
+
+case "$CMD" in
+  help|-h|--help)
+    cat <<'EOF'
+Editorial Anarcoiris — revision, investigacion y maquetacion
+
+Uso (desde el directorio de TU proyecto):
+  anarcoiris list
+  anarcoiris init --type paper --slug mi-paper --source doc.tex
+  anarcoiris review <slug> [--provider auto|openai|ollama]
+  anarcoiris port <slug>
+  anarcoiris compile <slug>
+  anarcoiris all <slug>
+
+Tipos: literatura | paper | metaestudio
+EOF
+    ;;
+  list)
+    exec python3 /opt/editorial/scripts/run_project.py --list
+    ;;
+  init)
+    exec python3 /opt/editorial/scripts/new_project.py "$@"
+    ;;
+  review)
+    SLUG="${1:?slug requerido}"; shift
+    exec python3 /opt/editorial/scripts/run_project.py "$SLUG" --phase review "$@"
+    ;;
+  port)
+    SLUG="${1:?slug requerido}"; shift
+    exec python3 /opt/editorial/scripts/run_project.py "$SLUG" --phase port "$@"
+    ;;
+  compile)
+    SLUG="${1:?slug requerido}"; shift
+    exec python3 /opt/editorial/scripts/run_project.py "$SLUG" --phase compile "$@"
+    ;;
+  all)
+    SLUG="${1:?slug requerido}"; shift
+    exec python3 /opt/editorial/scripts/run_project.py "$SLUG" --phase all "$@"
+    ;;
+  *)
+    exec python3 /opt/editorial/scripts/run_project.py "$CMD" "$@"
+    ;;
+esac

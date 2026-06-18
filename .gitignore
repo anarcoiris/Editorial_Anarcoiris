@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.log
+.editorial_context.md
+
+# El workspace del usuario no vive en este repo
+projects/
+content/
+reviews/
+PDFs/
+propuestas/
