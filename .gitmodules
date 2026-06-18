@@ -1,0 +1,3 @@
+[submodule "Hestia"]
+	path = Hestia
+	url = https://github.com/bvalach/Hestia
