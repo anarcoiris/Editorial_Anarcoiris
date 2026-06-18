@@ -17,21 +17,21 @@ Compañero editorial **agnóstico del manuscrito**: revisión literaria, papers 
 ### 1. Imagen Docker (recomendado)
 
 ```powershell
-cd C:\Users\soyko\Documents\Editorial_Anarcoiris
+cd C:\Users\(user)\Documents\Editorial_Anarcoiris
 .\build.ps1
 ```
 
 Añade al PATH de Windows:
 
 ```
-C:\Users\soyko\Documents\Editorial_Anarcoiris\bin
+C:\Users\(user)\Documents\Editorial_Anarcoiris\bin
 ```
 
 ### 2. Uso en **cualquier** carpeta de trabajo
 
 ```powershell
 cd C:\mi-proyecto
-copy C:\Users\soyko\Documents\Editorial_Anarcoiris\.env.example .env
+copy C:\Users\(user)\Documents\Editorial_Anarcoiris\.env.example .env
 # Edita .env con OPENAI_API_KEY (opcional si usas Ollama)
 
 anarcoiris.cmd init --type paper --slug informe --source borrador.tex
@@ -44,7 +44,7 @@ anarcoiris.cmd compile informe
 ```powershell
 pip install -r requirements.txt
 cd C:\mi-proyecto
-$env:EDITORIAL_HOME = "C:\Users\soyko\Documents\Editorial_Anarcoiris"
+$env:EDITORIAL_HOME = "C:\Users\(user)\Documents\Editorial_Anarcoiris"
 python $env:EDITORIAL_HOME\scripts\run_project.py mi-slug
 ```
 
